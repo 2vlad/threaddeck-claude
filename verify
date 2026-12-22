@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# Last line: VERIFY PASS|PARTIAL|FAIL head=... failed=... skipped=... time=...
+set -uo pipefail
+
+cd "$(dirname "$0")" || exit 1
+START_TS="$(date +%s)"
+FAILED=()
+SKIPPED=()
+LOGS="$(mktemp -d)"
+trap 'rm -rf "$LOGS"' EXIT
+
+head_ref() {
+  local sha dirty=""
+  sha="$(git rev-parse --short HEAD 2>/dev/null)" || { printf 'no-git'; return; }
+  [ -n "$(git status --porcelain)" ] && dirty="+dirty"
+  printf '%s%s' "$sha" "$dirty"
+}
+
+check_syntax() {
+  local file status=0
+  while IFS= read -r file; do
+    node --check "$file" || status=1
+  done < <(find bin src scripts tests -name '*.mjs')
+  return "$status"
+}
+
+check_tests() { node --test tests/*.test.mjs; }
+check_plugin() { claude plugin validate .; }
+check_hygiene() { node scripts/hygiene.mjs; }
+
+# The checks are independent, so they run in parallel.
+NAMES=(syntax tests hygiene)
+if command -v claude >/dev/null 2>&1; then
+  NAMES+=(plugin)
+else
+  SKIPPED+=("plugin(claude-not-installed)")
+fi
+PIDS=()
+for name in "${NAMES[@]}"; do
+  "check_$name" >"$LOGS/$name" 2>&1 &
+  PIDS+=("$!")
+done
+for i in "${!NAMES[@]}"; do
+  name="${NAMES[$i]}"
+  if wait "${PIDS[$i]}"; then
+    echo "CHECK $name PASS"
+  else
+    cat "$LOGS/$name"
+    echo "CHECK $name FAIL"
+    FAILED+=("$name")
+  fi
+done
+
+join() { if [ "$#" -eq 0 ]; then printf -- '-'; else local IFS=,; printf '%s' "$*"; fi; }
+VERDICT=PASS
+[ "${#SKIPPED[@]}" -gt 0 ] && VERDICT=PARTIAL
+[ "${#FAILED[@]}" -gt 0 ] && VERDICT=FAIL
+echo "VERIFY $VERDICT head=$(head_ref) failed=$(join ${FAILED[@]+"${FAILED[@]}"}) skipped=$(join ${SKIPPED[@]+"${SKIPPED[@]}"}) time=$(($(date +%s) - START_TS))s"
+[ "$VERDICT" = PASS ]

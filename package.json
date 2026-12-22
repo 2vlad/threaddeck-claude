@@ -1,0 +1,38 @@
+{
+  "name": "threaddeck-claude",
+  "version": "0.1.0",
+  "description": "Claude Code status on the iPhone Lock Screen & Dynamic Island via ThreadDeck",
+  "type": "module",
+  "license": "MIT",
+  "author": "Vladislav Kiaune",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/2vlad/threaddeck-claude.git"
+  },
+  "keywords": [
+    "claude-code",
+    "ios",
+    "live-activity",
+    "dynamic-island",
+    "notifications",
+    "threaddeck",
+    "hooks"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "threaddeck-claude": "bin/threaddeck-claude.mjs"
+  },
+  "files": [
+    ".claude-plugin",
+    "bin",
+    "hooks",
+    "skills",
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "verify": "./verify"
+  }
+}

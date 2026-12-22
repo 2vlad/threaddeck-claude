@@ -1,0 +1,20 @@
+{
+  "name": "threaddeck",
+  "version": "0.1.0",
+  "description": "Claude Code status on the iPhone Lock Screen & Dynamic Island via ThreadDeck",
+  "author": {
+    "name": "Vladislav Kiaune"
+  },
+  "homepage": "https://github.com/2vlad/threaddeck-claude",
+  "repository": "https://github.com/2vlad/threaddeck-claude",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "ios",
+    "live-activity",
+    "dynamic-island",
+    "notifications",
+    "threaddeck",
+    "hooks"
+  ]
+}
