@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 export const DEFAULT_RELAY_URL = "https://relay.vladisdoing.uk";
 export const LOCK_STALE_MS = 5_000;
 const LOCK_TIMEOUT_MS = 7_000;

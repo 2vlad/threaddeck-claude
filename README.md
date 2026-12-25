@@ -8,7 +8,7 @@ It works in any terminal or IDE that runs Claude Code. There is nothing to build
 
 ## Install
 
-You need Node.js 20+ and the ThreadDeck app for iOS 18+ ([TestFlight](https://testflight.apple.com/join/McCzgcs3)).
+You need Node.js 20+ and the ThreadDeck app for iOS 18+ ([App Store](https://apps.apple.com/app/id6849858433)).
 
 ```sh
 claude plugin marketplace add 2vlad/threaddeck-claude

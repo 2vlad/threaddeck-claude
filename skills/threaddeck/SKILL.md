@@ -22,7 +22,7 @@ node "${CLAUDE_PLUGIN_ROOT}/bin/threaddeck-claude.mjs" <command>
 
 ## Pairing
 
-1. The user needs the ThreadDeck app (iOS 18+): https://testflight.apple.com/join/McCzgcs3
+1. The user needs the ThreadDeck app (iOS 18+): https://apps.apple.com/app/id6849858433
 2. Run `pair --no-qr`.
 3. Put the HTTPS link and the 6-digit code **in your reply**: the user may not see command output. They tap the link on the iPhone or type the code in the app. Both work once and expire in 10 minutes; run `pair` again for new ones.
 4. If the user wants to scan a QR code, ask them to run `pair` in their own terminal, where it renders correctly.

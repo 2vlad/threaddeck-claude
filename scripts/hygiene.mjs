@@ -4,10 +4,10 @@ import fs from "node:fs";
 
 const ALLOWED_HOSTS = new Set([
   "127.0.0.1",
+  "apps.apple.com",
   "github.com",
   "relay.example.com",
   "relay.vladisdoing.uk",
-  "testflight.apple.com",
 ]);
 const FORBIDDEN = {
   "home directory path": /(?:\/home|\/Users)\/[a-z][\w.-]*/i,
